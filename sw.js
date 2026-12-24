@@ -1,5 +1,5 @@
 /* offline copy; raise V with every release */
-const V='cf-2',FILES=['models/people.json','models/people.bin','models/cave.json','models/cave.bin',...['skin-f','skin-m','eye-f','eye-m','brow-f','brow-m','lash','hair-f','hair-m'].map(f=>`models/${f}.webp`),'./','manifest.webmanifest','icon-192.png','lib/three.module.min.js','lib/three.core.min.js',...[...'abcdefghn'].map(f=>`vo/${f}.mp3`)];
+const V='cf-3',FILES=['models/people.json','models/people.bin','models/cave.json','models/cave.bin',...['skin-f','skin-m','eye-f','eye-m','brow-f','brow-m','lash','hair-f','hair-m'].map(f=>`models/${f}.webp`),'./','manifest.webmanifest','icon-192.png','lib/three.module.min.js','lib/three.core.min.js',...[...'abcdefghijkn','score','wind'].map(f=>`vo/${f}.mp3`)];
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)))});
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('cf-')&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
